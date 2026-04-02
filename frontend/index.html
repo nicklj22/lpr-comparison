@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LPR Indonesia — Model Comparison</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, sans-serif;
+      background: #f5f5f5;
+      color: #1a1a1a;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+    }
+
+    h1 { font-size: 1.6rem; margin-bottom: 0.25rem; }
+    p.subtitle { color: #555; font-size: 0.9rem; margin-bottom: 2rem; }
+
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.1);
+      padding: 1.5rem;
+      width: 100%;
+      max-width: 700px;
+      margin-bottom: 1.5rem;
+    }
+
+    .upload-area {
+      border: 2px dashed #ccc;
+      border-radius: 8px;
+      padding: 2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color .2s;
+      margin-bottom: 1rem;
+    }
+    .upload-area:hover { border-color: #4f8ef7; }
+    .upload-area input[type="file"] { display: none; }
+    .upload-area label { cursor: pointer; color: #4f8ef7; font-weight: 600; }
+    .upload-area p { color: #888; font-size: 0.85rem; margin-top: 0.4rem; }
+
+    #preview {
+      display: none;
+      max-width: 100%;
+      max-height: 220px;
+      border-radius: 6px;
+      margin: 0.75rem auto;
+      object-fit: contain;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 0.55rem 0.8rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    button#compareBtn {
+      width: 100%;
+      padding: 0.7rem;
+      background: #4f8ef7;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .2s;
+    }
+    button#compareBtn:hover:not(:disabled) { background: #3572d4; }
+    button#compareBtn:disabled { background: #a0b8e8; cursor: not-allowed; }
+
+    #error-msg {
+      color: #c0392b;
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+      display: none;
+    }
+
+    /* Results */
+    #results { display: none; }
+
+    .winner-banner {
+      text-align: center;
+      padding: 0.6rem 1rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+    .winner-yolo  { background: #e8f4fd; color: #1a6fc4; }
+    .winner-rpnet { background: #eafaf1; color: #1a7a45; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+    }
+    th, td {
+      padding: 0.65rem 0.8rem;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+    th { background: #f8f8f8; font-weight: 600; color: #444; }
+    td:first-child { color: #666; }
+    .highlight { font-weight: 700; color: #1a6fc4; }
+
+    .spinner {
+      display: none;
+      width: 22px; height: 22px;
+      border: 3px solid #dde;
+      border-top-color: #4f8ef7;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      margin: 0 auto;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+  <h1>LPR Indonesia — Model Comparison</h1>
+  <p class="subtitle">YOLOv8s + LPRNet (IAE-M) &nbsp;vs&nbsp; RPNet</p>
+
+  <div class="card">
+    <div class="upload-area" id="dropzone">
+      <input type="file" id="upload" accept="image/*" />
+      <label for="upload">Choose an image</label>
+      <p>or drag &amp; drop here</p>
+    </div>
+
+    <img id="preview" alt="Preview" />
+
+    <input
+      type="text"
+      id="ground-truth"
+      placeholder="Optional: actual plate text e.g. B1234ABC"
+    />
+
+    <button id="compareBtn" onclick="compare()" disabled>Compare Models</button>
+    <div class="spinner" id="spinner"></div>
+    <p id="error-msg"></p>
+  </div>
+
+  <div class="card" id="results">
+    <div class="winner-banner" id="winner-banner"></div>
+
+    <table>
+      <thead>
+        <tr>
+          <th></th>
+          <th>YOLOv8s + LPRNet</th>
+          <th>RPNet</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Plate Text</td>
+          <td id="text-m1">—</td>
+          <td id="text-m2">—</td>
+        </tr>
+        <tr>
+          <td>Confidence</td>
+          <td id="conf-m1">—</td>
+          <td id="conf-m2">—</td>
+        </tr>
+        <tr>
+          <td>Inference (ms)</td>
+          <td id="time-m1">—</td>
+          <td id="time-m2">—</td>
+        </tr>
+        <tr>
+          <td>CER</td>
+          <td id="cer-m1">—</td>
+          <td id="cer-m2">—</td>
+        </tr>
+        <tr>
+          <td>Enhanced</td>
+          <td id="enh-m1">—</td>
+          <td id="enh-m2">—</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables
+.env
+.env.*
+
+# Model weights & data (large files)
+weights/
+dataset/
+*.pt
+*.pth
+*.onnx
+
+# VS Code
+.vscode/
+
+# Training scripts & dataset loaders
+train_*.py
+*_dataset.py
+crop_plates*.py
+dataset_abs.yaml
+
+# Debug images
+debug_*.jpg
+
+# YOLO training runs
+runs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Uploads / temp
+uploads/
+*.tmp
