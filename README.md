@@ -28,6 +28,7 @@ pip install -r requirements.txt
 ### 2. Download weights
 
 Download the following files and place them in a `weights/` folder at the project root:
+Google drive link: https://drive.google.com/drive/folders/12gbHLq2aTPc3miq9H68ycWTGHy98hhdJ?usp=drive_link
 
 | File | Description |
 |------|-------------|
