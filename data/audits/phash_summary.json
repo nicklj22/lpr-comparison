@@ -1,0 +1,9 @@
+{
+  "threshold": 5,
+  "n_train": 5742,
+  "n_val": 1229,
+  "n_test": 1236,
+  "n_leak_pairs": 0,
+  "n_test_images_with_leak": 0,
+  "leak_rate_test_images": 0.0
+}

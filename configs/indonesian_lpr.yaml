@@ -1,0 +1,13 @@
+# YOLO data config for Indonesian LPR. indonesian LPR dataset is available at https://www.kaggle.com/datasets/andrewmvd/indonesian-license-plate-dataset.
+# Template — rendered at runtime by src.utils.paths.render_data_yaml().
+# The literal string {{LPR_DATA_ROOT}} is substituted with the resolved path.
+# DO NOT pass this file directly to Ultralytics; pass the rendered output.
+
+path: {{LPR_DATA_ROOT}}/processed
+train: images/train
+val: images/val
+test: images/test
+
+nc: 1
+names:
+  0: license_plate

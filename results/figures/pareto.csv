@@ -1,0 +1,13 @@
+config,seed,accuracy,latency_ms,lat_src,pareto
+C1,0,0.0778,25.85,harness,1
+C1,1,0.0768,25.85,harness,0
+C1,2,0.0756,25.85,harness,0
+C2,0,0.0815,49.99,harness,1
+C2,1,0.0788,49.99,harness,0
+C2,2,0.0756,49.99,harness,0
+C3,0,0.0741,3175.41,harness,0
+C3,1,0.0742,3175.41,harness,0
+C3,2,0.0712,3175.41,harness,0
+C4,0,0.0742,3193.29,harness,0
+C4,1,0.0742,3193.29,harness,0
+C4,2,0.0730,3193.29,harness,0

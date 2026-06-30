@@ -1,0 +1,9 @@
+# C2 — Light: IAE-M + YOLOv11s + LPRNet.
+# Pre-hook: IAE-M (trainable) on YOLO input.
+# IAE-M optimizer group at 0.1× detector lr (see iae_lr_multiplier in base).
+
+config_id: C2
+restoration:
+  mprnet: false
+  iae_m: true
+description: "IAE-M (trainable) → YOLOv11s + LPRNet."

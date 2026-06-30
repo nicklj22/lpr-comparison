@@ -1,0 +1,10 @@
+{
+  "source": "processed",
+  "threshold": 5,
+  "n_train": 5745,
+  "n_val": 1231,
+  "n_test": 1231,
+  "n_leak_pairs": 0,
+  "n_test_images_with_leak": 0,
+  "leak_rate_test_images": 0.0
+}

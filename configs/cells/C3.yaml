@@ -1,0 +1,8 @@
+# C3 — Heavy: MPRNet (frozen) + YOLOv11s + LPRNet.
+# Pre-hook: MPRNet (no_grad, tile-and-feather inference) on YOLO input.
+
+config_id: C3
+restoration:
+  mprnet: true
+  iae_m: false
+description: "MPRNet (frozen) → YOLOv11s + LPRNet."

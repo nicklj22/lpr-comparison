@@ -1,0 +1,18 @@
+{
+  "n_scored": 200,
+  "n_skipped": 0,
+  "kappa_metric": "plate-count categories {0,1,2,3+}",
+  "pct_agreement": 0.88,
+  "gwet_ac1": 0.867741268857202,
+  "pabak": 0.84,
+  "primary_gate_metric": "gwet_ac1",
+  "primary_gate_note": "Cohen's kappa is deflated by the prevalence paradox (one count category dominates -> inflated chance agreement); AC1/PABAK are the recommended paradox-robust statistics (Gwet 2008; Byrt et al. 1993).",
+  "cohen_kappa": 0.5746566238369517,
+  "cohen_kappa_weighted_linear": 0.5915336056442628,
+  "cohen_kappa_note": "reported for completeness; unreliable at this label imbalance",
+  "binary_presence_kappa_reference_only": 0.0,
+  "binary_presence_note": "degenerate: train set is ~100% plate-positive (prevalence paradox)",
+  "target": 0.8,
+  "pass": true,
+  "n_disagreements": 24
+}

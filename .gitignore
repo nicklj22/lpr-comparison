@@ -1,0 +1,66 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Virtual envs
+.venv/
+venv/
+env/
+
+# Environment
+.env
+!.env.example
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+__MACOSX/
+
+# Internal working notes (not published)
+docs/
+
+# Distribution bundles and runtime logs
+dist/
+logs/
+
+# Datasets — large, shared out-of-band
+data/raw/
+data/processed/
+data/processed_mprestored/
+data/degraded_test/
+data/lpr_crops/images/
+data/lpr_crops/resized/
+data/lpr_crops/test_crops/
+data/lpr_crops/*.html
+data/real_world/
+data/audits/*.png
+data/audits/kappa_sample/
+data/audits/preflight_02_mprnet_seams/
+dataset/
+
+# Keep small deterministic artifacts
+!data/splits/
+!data/lpr_crops/labels.csv
+!data/audits/*.csv
+!data/audits/*.md
+
+# Model weights and training outputs — large, machine-specific
+runs/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Per-cell raw eval CSVs (keep aggregated tables and figures)
+results/cells/
+results/stats/_backup_pre_audit/
+
+# Misc
+*.tmp

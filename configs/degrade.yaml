@@ -1,0 +1,59 @@
+# Albumentations parameters for the 5 degraded test subsets + clean.
+# albumentations >= 2.0 syntax.
+# All transforms applied with p=1.0 inside one Compose per subset, seed=42.
+
+seed: 42
+bbox_format: yolo                    # passthrough; degradation does not move bboxes
+
+subsets:
+  clean:
+    transforms: []                   # identity copy
+
+  motion_blur:
+    transforms:
+      - name: MotionBlur
+        kwargs:
+          blur_limit: [7, 21]
+          p: 1.0
+
+  low_light:
+    transforms:
+      - name: RandomGamma
+        kwargs:
+          gamma_limit: [150, 300]
+          p: 1.0
+      - name: GaussNoise
+        kwargs:
+          # var_limit=(10, 50) in 0-255 variance space.
+          # albumentations >= 2.0 uses std_range in normalized 0-1 space.
+          # std = sqrt(var) / 255 → sqrt(10)/255 ≈ 0.0124, sqrt(50)/255 ≈ 0.0277
+          std_range: [0.0124, 0.0277]
+          mean_range: [0.0, 0.0]
+          per_channel: true
+          p: 1.0
+
+  rain_haze:
+    transforms:
+      - name: RandomFog
+        kwargs:
+          fog_coef_range: [0.6, 1.0]
+          alpha_coef: 0.08
+          p: 1.0
+
+  low_res:
+    transforms:
+      - name: Downscale
+        kwargs:
+          scale_range: [0.35, 0.5]
+          # interpolation_pair selects bilinear in both directions.
+          # cv2.INTER_LINEAR == 1
+          interpolation_pair: {"downscale": 1, "upscale": 1}
+          p: 1.0
+
+  compression:
+    transforms:
+      - name: ImageCompression
+        kwargs:
+          quality_range: [15, 50]
+          compression_type: jpeg
+          p: 1.0

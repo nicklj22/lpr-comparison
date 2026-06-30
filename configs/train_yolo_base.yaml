@@ -1,0 +1,51 @@
+# Pinned YOLO training hyperparameters.
+# Shared across all 4 configurations C1-C4. Per-config differences (which
+# pre-hook to attach) live in configs/cells/{C1,C2,C3,C4}.yaml.
+#
+# DO NOT change `flipud` or `fliplr`:
+# license-plate text would mirror, silently corrupting the data.
+
+model: yolo11s.yaml          # NOT yolo11s.pt — from-scratch training
+data: configs/indonesian_lpr.yaml
+epochs: 150
+imgsz: 640
+batch: 16
+
+optimizer: SGD
+lr0: 0.01
+lrf: 0.01
+momentum: 0.937
+weight_decay: 0.0005
+warmup_epochs: 3
+warmup_momentum: 0.8
+warmup_bias_lr: 0.1
+
+box: 7.5
+cls: 0.5
+dfl: 1.5
+
+# Augmentation — color/geometry only. NEVER flips.
+hsv_h: 0.015
+hsv_s: 0.7
+hsv_v: 0.4
+degrees: 5.0
+translate: 0.1
+scale: 0.5
+shear: 0.0
+perspective: 0.0
+flipud: 0.0                  # CRITICAL — text would mirror
+fliplr: 0.0                  # CRITICAL — text would mirror
+mosaic: 1.0
+close_mosaic: 10
+mixup: 0.0
+copy_paste: 0.0
+
+# System
+amp: true
+patience: 50
+workers: 4
+cache: false                 # 5742 train imgs × 640×640 RGB = ~7 GB; skip cache
+deterministic: true          # reproducible runs; needs CUBLAS_WORKSPACE_CONFIG=:4096:8
+
+# IAE-M is added in C2/C4 as a separate optimizer param group at 0.1× lr0.
+iae_lr_multiplier: 0.1

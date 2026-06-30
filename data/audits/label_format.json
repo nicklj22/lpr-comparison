@@ -1,0 +1,32 @@
+{
+  "samples_per_split": 50,
+  "splits": [
+    {
+      "split": "train",
+      "files_total": 5742,
+      "files_sampled": 50,
+      "files_empty": 0,
+      "boxes_inspected": 52,
+      "issues": [],
+      "ok": true
+    },
+    {
+      "split": "val",
+      "files_total": 1229,
+      "files_sampled": 50,
+      "files_empty": 0,
+      "boxes_inspected": 57,
+      "issues": [],
+      "ok": true
+    },
+    {
+      "split": "test",
+      "files_total": 1236,
+      "files_sampled": 50,
+      "files_empty": 0,
+      "boxes_inspected": 62,
+      "issues": [],
+      "ok": true
+    }
+  ]
+}

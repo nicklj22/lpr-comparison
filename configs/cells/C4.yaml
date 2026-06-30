@@ -1,0 +1,15 @@
+# C4 — Full: MPRNet (frozen) + IAE-M (trainable) + YOLOv11s + LPRNet.
+# Pre-hook order: MPRNet (no_grad, output .detach()) → IAE-M (trainable) → YOLO.
+# Gradients stop at MPRNet.
+#
+# DESIGN RISK:
+#   IAE-M filters were originally tuned on RAW images. In C4 they consume
+#   MPRNet output instead — a different input distribution than IAE-M's design
+#   assumed. If C4 underperforms C3, this is the most likely cause, NOT
+#   "IAE-M is redundant on top of MPRNet". Be careful interpreting RQ3.
+
+config_id: C4
+restoration:
+  mprnet: true
+  iae_m: true
+description: "MPRNet (frozen, detached) → IAE-M (trainable) → YOLOv11s + LPRNet."

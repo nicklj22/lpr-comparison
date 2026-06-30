@@ -1,0 +1,25 @@
+# LPRNet training hyperparameters.
+
+input_shape: [3, 24, 94]     # CHW; H=24, W=94
+batch_size: 32
+epochs: 150
+optimizer: Adam
+lr: 0.001
+scheduler:
+  step_size: 50
+  gamma: 0.1
+
+dataloader:
+  num_workers: 4
+  pin_memory: true
+
+augmentation:
+  # Pixel-only — geometry is risky for plate text.
+  brightness: 0.2
+  contrast: 0.2
+  jpeg_quality: [60, 95]
+  motion_blur_p: 0.2
+  gauss_noise_p: 0.2
+
+post_decode:
+  filter_tnkb: true          # apply TNKB regex post-filter at inference

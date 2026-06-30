@@ -1,0 +1,8 @@
+# C1 — Baseline: YOLOv11s + LPRNet, no restoration.
+# Pre-hook: none.
+
+config_id: C1
+restoration:
+  mprnet: false
+  iae_m: false
+description: "YOLOv11s + LPRNet baseline — no restoration."
